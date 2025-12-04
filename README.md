@@ -1,71 +1,193 @@
-# FinSage
+<div align="center">
 
-## Project info
+  <img src="public/finsage-logo-transparent.png" alt="FinSage" height="96" />
+  
+  <h1>FinSage</h1>
+  
+  <p>
+    Smart financial management for students and young professionals.<br/>
+    AI-assisted budgeting, insights, alerts, and more.
+  </p>
 
+  <p>
+    <a href="#-key-features"><img src="https://img.shields.io/badge/Features-AI%20Insights%20%7C%20Budgeting%20%7C%20PWA-1E40AF" alt="Features"/></a>
+    <a href="https://vitejs.dev"><img src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white" alt="Vite"/></a>
+    <a href="https://react.dev"><img src="https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white" alt="React"/></a>
+    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript"/></a>
+    <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind"/></a>
+    <a href="https://ui.shadcn.com/"><img src="https://img.shields.io/badge/shadcn--ui-%20-000000" alt="shadcn-ui"/></a>
+    <a href="https://supabase.com"><img src="https://img.shields.io/badge/Supabase-Edge%20Functions-3ECF8E?logo=supabase&logoColor=white" alt="Supabase"/></a>
+  </p>
 
-## How can I edit this code?
+</div>
 
-There are several ways of editing your application.
+---
 
-**Use the hosted app or local dev**
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [Architecture](#-architecture)
+- [Screens](#-screens)
+- [Getting Started](#-getting-started)
+- [Environment](#-environment)
+- [Supabase & AI Functions](#-supabase--ai-functions)
+- [Project Structure](#-project-structure)
+- [Deployment](#-deployment)
+- [Security](#-security)
+- [Contributing](#-contributing)
 
-To use the hosted app, open the production URL provided for this project. For local development, follow the steps below.
+## ✨ Overview
+FinSage is a mobile-first PWA that helps you track transactions, plan budgets, set goals, and gain AI-generated insights. It includes tailored onboarding for students or employed users and a smooth app-like experience with installability and offline basics.
 
+## 🚀 Key Features
+- 🔐 Authentication & Profiles (Supabase Auth)
+  - Sign up, sign in, reset password
+  - Profile: full name, university, student status
+  - Onboarding gate via `ProtectedRoute`
+- 💳 Transactions
+  - List, detail, add transaction
+  - AI category suggestions (`ai-categorize`)
+- 📊 Budgeting
+  - Category budgets with progress bars/rings
+  - Total vs. spent overview, monthly income context
+  - AI budget suggestions (`ai-insights`)
+- 🧠 Insights
+  - One-click AI insights on spending patterns (`ai-insights`)
+- 📈 Predictions & Alerts
+  - Expense prediction (`ai-predict`)
+  - Velocity-based overspending alerts (`ai-velocity-alerts`)
+- 🎯 Goals & Reports
+  - Goal planning UI and report visualizations (Chart.js/Recharts)
+- 🧮 Tax Calculator
+  - Interactive tax calculator page
+- 📱 PWA
+  - Manifest + Service Worker, mobile-friendly UI
 
-**Use your preferred IDE**
+## 🧱 Architecture
+- Frontend: React 18 + TypeScript + Vite
+- State/Data: TanStack Query
+- UI: Tailwind CSS, shadcn/ui, Radix, lucide-react icons
+- Charts: Chart.js (react-chartjs-2), Recharts
+- Backend: Supabase (Auth, DB, Edge Functions)
+- AI: Supabase Edge Functions for categorize/insights/predict/alerts
+- PWA: `manifest.json` + `sw.js`
 
-If you want to work locally using your own IDE, you can clone this repo and push changes.
+High-level flow:
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```text
+User → React Router (App.tsx) → ProtectedRoute → Pages
+        ↑                                  ↓
+     AuthContext ↔ Supabase Auth        TanStack Query ↔ Supabase DB
+                                           ↘
+                                            supabase.functions.invoke → Edge Functions (AI)
 ```
 
-**Edit a file directly in GitHub**
+## 🖼 Screens
+Add your screenshots/GIFs here for a quick tour:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- public/screenshots/dashboard.png
+- public/screenshots/transactions.png
+- public/screenshots/budget.png
+- public/screenshots/insights.png
 
-**Use GitHub Codespaces**
+Example markdown:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```md
+![Dashboard](public/screenshots/dashboard.png)
+```
 
-## What technologies are used for this project?
+## ⚡ Getting Started
+Prerequisites:
+- Node.js 18+ and npm
+- Supabase project (with Edge Functions enabled)
 
-This project is built with:
+Run locally:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```bash
+# 1) Clone
+git clone <YOUR_GIT_URL>
+cd <YOUR_PROJECT_NAME>
 
-## How can I deploy this project?
+# 2) Install
+npm install
 
-You can deploy the app using your preferred platform (e.g., Vercel, Netlify, Cloudflare Pages) or containerize it for your own infrastructure.
+# 3) Configure env (.env)
+#   VITE_SUPABASE_URL=...
+#   VITE_SUPABASE_PUBLISHABLE_KEY=...
 
-## Custom domain
+# 4) Start dev server
+npm run dev
+# Vite runs on http://localhost:8080
+```
 
-Yes, you can!
+## 🔐 Environment
+Create a `.env` at the repo root:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+| Variable | Description |
+|---|---|
+| `VITE_SUPABASE_URL` | Your Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase anon/public key |
 
-Consult your hosting provider's documentation for setting up custom domains and DNS.
+These are used in `src/integrations/supabase/client.ts`.
+
+## 🤖 Supabase & AI Functions
+Frontend calls (see `src/hooks/useAI.ts`, `src/pages/*`):
+- `ai-categorize`: Suggests transaction category (confidence, rationale)
+- `ai-insights`: Spending insights + budget suggestions
+- `ai-predict`: Expense prediction with confidence intervals
+- `ai-velocity-alerts`: Daily velocity + overspending alerts
+
+Sources: `supabase/functions/*`. Deploy these to your Supabase project before using the app.
+
+## 🗂 Project Structure
+```
+public/
+  manifest.json
+  sw.js
+  icons...
+src/
+  App.tsx, main.tsx, index.css
+  ai/
+    budgetPlanGraph.ts
+  components/
+    MainLayout.tsx, ProtectedRoute.tsx, ...
+    charts/BudgetProgressRing.tsx
+    ui/* (shadcn components)
+  contexts/
+    AuthContext.tsx
+  hooks/
+    useAI.ts, useBudgetCategories.ts, useTransactions.ts, ...
+  integrations/supabase/
+    client.ts, types.ts
+  pages/
+    Index.tsx, Dashboard.tsx, Transactions.tsx, Budget.tsx,
+    Insights.tsx, Goals.tsx, Reports.tsx, TaxCalculator.tsx,
+    Profile.tsx, Settings.tsx, auth/*, onboarding/*
+  utils/
+    index.ts
+```
+
+Routing highlights:
+- `App.tsx` defines routes (React Router v6)
+- `ProtectedRoute` optionally enforces onboarding completion and redirects
+
+## 🚢 Deployment
+- Targets: Vercel, Netlify, Cloudflare Pages, or any static host
+- Configure env vars at your host (VITE_*)
+- Ensure Supabase Edge Functions are deployed/enabled
+- PWA: `public/manifest.json` + `public/sw.js` included
+
+## 🔒 Security
+- Supabase sessions persist via `@supabase/supabase-js`
+- Use HTTPS in production
+- Configure RLS policies for strict per-user data isolation
+- Consider rate limiting and billing guards for AI functions
+
+## 🤝 Contributing
+- Create a feature branch and open a PR
+- Follow ESLint/TypeScript rules
+- Keep UI accessible and responsive
+- Prefer TanStack Query for server state and caching
+
+---
+
+Made with ❤️ for better money habits.
